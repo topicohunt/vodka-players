@@ -1,5 +1,7 @@
 # Languages and profile names
 
+**English** · [Русский](LOCALIZATION.ru.md)
+
 VODKA Players reads the top-level `language` setting from the launcher's configuration. For system or unrecognized values it tries the Windows UI language, then English. The game's own language setting is independent.
 
 The 14 columns are Russian, English, German, French, Spanish, Brazilian Portuguese, Italian, Polish, Turkish, Japanese, Korean, Simplified Chinese, Traditional Chinese and Arabic. The picker also reads `LARP_OVERLAY_THEME` and falls back to Obsidian.

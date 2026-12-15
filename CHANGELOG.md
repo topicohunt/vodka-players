@@ -1,5 +1,7 @@
 # Releases
 
+**English** · [Русский](docs/CHANGELOG.ru.md)
+
 ## 1.0 — First public release
 
 VODKA Players brings separate local GTA VI playthroughs to a shared Windows PC running VODKA.
@@ -15,4 +17,4 @@ VODKA Players brings separate local GTA VI playthroughs to a shared Windows PC r
 
 Target configuration is VODKA 0.7.5 on Windows x64 with the VISE profile for game build 1.0.2.1. The automated test suite runs on Linux using simulated Windows and VISE APIs. Live Windows gameplay has not been verified. Title-screen recognition and pause controls can vary by build, resolution and input mapping.
 
-[Installation](docs/INSTALL.md) · [По-русски](docs/GUIDE.ru.md) · [Source and build](docs/BUILD.md)
+[Installation](docs/INSTALL.md) · [Source and build](docs/BUILD.md)

@@ -1,6 +1,8 @@
 # VODKA Players
 
-**[Download for Windows x64](https://github.com/topicohunt/vodka-players/releases/latest) · [Русский](README.ru.md) · [Report a problem](https://github.com/topicohunt/vodka-players/issues/new/choose) · [Contribute](CONTRIBUTING.md)**
+**English** · [Русский](README.ru.md)
+
+**[Download for Windows x64](https://github.com/topicohunt/vodka-players/releases/latest) · [Report a problem](https://github.com/topicohunt/vodka-players/issues/new/choose) · [Contribute](CONTRIBUTING.md)**
 
 **VODKA Players** by **topico** lets several people play GTA VI on one Windows PC with separate local story saves, game settings and key bindings. Choose a player before launch or switch profiles from the pause menu. The manager works with [VODKA by skuza](https://github.com/skuza-oss/vodka) and [VISE](https://github.com/letilav0/VISE).
 

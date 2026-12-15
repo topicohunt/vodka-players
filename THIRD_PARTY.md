@@ -1,5 +1,7 @@
 # Third-party notices
 
+**English** · [Русский](docs/THIRD_PARTY.ru.md)
+
 Copyright © 2026 topico and VODKA Players contributors. The original project files are licensed under the GNU General Public License, version 3 or any later version. See [LICENSE](LICENSE). Third-party materials retain their own terms.
 
 - [VISE v0.6.0](https://github.com/letilav0/VISE/releases/tag/v0.6.0) by letilav0 supplies `src/vise.h` and the upstream Windows runner components selected in `src/bundle.py`. See the [MIT notice](licenses/VISE.txt).

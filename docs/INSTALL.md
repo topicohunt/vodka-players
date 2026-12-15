@@ -1,6 +1,8 @@
 # Installing VODKA Players on Windows
 
-[Home](../README.md) · [Русский](GUIDE.ru.md) · [Data and recovery](DATA.md)
+**English** · [Русский](GUIDE.ru.md)
+
+[Home](../README.md) · [Data and recovery](DATA.md)
 
 ## Before you start
 

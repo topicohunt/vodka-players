@@ -1,6 +1,8 @@
 # VODKA Players
 
-**[Скачать для Windows x64](https://github.com/topicohunt/vodka-players/releases/latest) · [English](README.md) · [Сообщить об ошибке](https://github.com/topicohunt/vodka-players/issues/new/choose) · [Предложить изменение](CONTRIBUTING.md)**
+[English](README.md) · **Русский**
+
+**[Скачать для Windows x64](https://github.com/topicohunt/vodka-players/releases/latest) · [Сообщить об ошибке](https://github.com/topicohunt/vodka-players/issues/new/choose) · [Предложить изменение](docs/CONTRIBUTING.ru.md)**
 
 **VODKA Players от topico** позволяет нескольким людям проходить GTA VI на одном компьютере. У каждого игрока свои сохранения, локальные настройки и привязки клавиш. Профиль можно выбрать перед запуском или сменить в меню паузы. Мод работает с [VODKA от skuza](https://github.com/skuza-oss/vodka) и [VISE](https://github.com/letilav0/VISE).
 
@@ -13,8 +15,8 @@
 ## Поддержка и участие
 
 - [Ошибки, вопросы и предложения](https://github.com/topicohunt/vodka-players/issues/new/choose) можно писать по-русски или по-английски.
-- Для исправлений и переводов сделайте форк и отправьте [pull request](https://github.com/topicohunt/vodka-players/pulls). Подробности есть в [руководстве для участников](CONTRIBUTING.md).
-- [Установка и восстановление](docs/GUIDE.ru.md) · [Состав версии](CHANGELOG.md) · [Сборка](docs/BUILD.md)
+- Для исправлений и переводов сделайте форк и отправьте [pull request](https://github.com/topicohunt/vodka-players/pulls). Подробности есть в [руководстве для участников](docs/CONTRIBUTING.ru.md).
+- [Состав версии](docs/CHANGELOG.ru.md) · [Решение проблем](docs/TROUBLESHOOTING.ru.md) · [Безопасность](docs/SECURITY.ru.md)
 
 ## Что понадобится
 
@@ -44,12 +46,26 @@ Windows 10 или 11 x64, рабочая VODKA и собственная коп�
 
 ### Что разделяется
 
-У каждого профиля свои сохранения, хранилище и файл настроек игры. Доступные настройки и привязки первого игрока копируются при создании файлов нового игрока. Принудительные параметры лаунчера остаются общими. Профили не ограничивают доступ к игре и не заменяют родительский контроль.
+У каждого профиля свои сохранения, хранилище и файл настроек игры. Доступные настройки и привязки первого игрока копируются при создании файлов нового игрока. Принудительные параметры лаунчера остаются общими. Профили не ограничивают доступ к игре и не заменяют родительский контроль. См. [расположение файлов и восстановление данных](docs/DATA.ru.md).
 
 Стартовое окно наследует тему и язык VODKA. Доступны 14 языков. Для меню паузы используется непрозрачный графитовый фон.
 
+## Сборка из исходников
+
+На Linux с Python 3.12, GCC, Cairo, curl и Git откройте корневую папку репозитория и выполните команды ниже.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+bash scripts/build.sh
+bash scripts/test.sh
+```
+
+[Сборка и тестирование](docs/BUILD.ru.md) · [Архитектура](docs/ARCHITECTURE.ru.md) · [Переводы интерфейса](docs/LOCALIZATION.ru.md)
+
 ## Лицензия
 
-Код и документация VODKA Players распространяются по [GPL-3.0-or-later](LICENSE). [Сторонние компоненты](THIRD_PARTY.md) сохраняют свои лицензии. Автор проекта — [topico](https://github.com/topicohunt). Спасибо skuza за VODKA и letilav0 за VISE.
+Код и документация VODKA Players распространяются по [GPL-3.0-or-later](LICENSE). [Сторонние компоненты](docs/THIRD_PARTY.ru.md) сохраняют свои лицензии. Автор проекта — [topico](https://github.com/topicohunt). Спасибо skuza за VODKA и letilav0 за VISE.
 
 Это независимый проект сообщества. В нём нет самой игры, её ресурсов, пользовательских сохранений и дистрибутива VODKA.

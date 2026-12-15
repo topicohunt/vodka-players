@@ -4,6 +4,8 @@
 
 This independent community project is maintained by topico (topicohunt). Its first public version is 1.0. It targets VODKA 0.7.5 and VISE 0.6.0 for game build 1.0.2.1. A player profile is a local data directory, independent of Xbox accounts. Existing saves stay with profile 1. Always save before switching. Windows gameplay is unverified. No game files are included.
 
+English is the default documentation language. Each guide links to its Russian counterpart.
+
 ## For players
 
 - [Project and quick start](https://github.com/topicohunt/vodka-players/blob/main/README.md)
@@ -11,8 +13,15 @@ This independent community project is maintained by topico (topicohunt). Its fir
 - [Install and remove](https://github.com/topicohunt/vodka-players/blob/main/docs/INSTALL.md)
 - [Save locations, backups and recovery](https://github.com/topicohunt/vodka-players/blob/main/docs/DATA.md)
 - [Troubleshooting](https://github.com/topicohunt/vodka-players/blob/main/docs/TROUBLESHOOTING.md)
+
+## На русском языке
+
 - [Как играть вдвоём по очереди с разными сохранениями в GTA VI через VODKA](https://github.com/topicohunt/vodka-players/blob/main/README.ru.md)
 - [Установка и восстановление профилей](https://github.com/topicohunt/vodka-players/blob/main/docs/GUIDE.ru.md)
+- [Хранение и восстановление данных](https://github.com/topicohunt/vodka-players/blob/main/docs/DATA.ru.md)
+- [Решение проблем](https://github.com/topicohunt/vodka-players/blob/main/docs/TROUBLESHOOTING.ru.md)
+- [Сборка и тестирование](https://github.com/topicohunt/vodka-players/blob/main/docs/BUILD.ru.md)
+- [Участие в проекте](https://github.com/topicohunt/vodka-players/blob/main/docs/CONTRIBUTING.ru.md)
 
 ## For developers
 

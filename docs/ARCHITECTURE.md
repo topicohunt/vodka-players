@@ -1,5 +1,7 @@
 # Architecture
 
+**English** · [Русский](ARCHITECTURE.ru.md)
+
 [Build](BUILD.md) · [Data layout](DATA.md) · [Contributing](../CONTRIBUTING.md)
 
 ## Launch path

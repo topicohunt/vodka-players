@@ -1,6 +1,8 @@
 # Troubleshooting
 
-[Home](../README.md) · [Русский](GUIDE.ru.md) · [Report a problem](https://github.com/topicohunt/vodka-players/issues/new/choose)
+**English** · [Русский](TROUBLESHOOTING.ru.md)
+
+[Home](../README.md) · [Report a problem](https://github.com/topicohunt/vodka-players/issues/new/choose)
 
 ## The picker never appears
 

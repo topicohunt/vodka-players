@@ -1,5 +1,7 @@
 # Build and test VODKA Players 1.0
 
+**English** · [Русский](BUILD.ru.md)
+
 The supported build path uses Linux x86-64 to cross-compile Windows x64 binaries. You do not need a copy of the game to run the automated suite.
 
 ## Toolchain

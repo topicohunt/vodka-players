@@ -1,6 +1,8 @@
 # Profiles, saves and recovery
 
-[Home](../README.md) · [Installation](INSTALL.md) · [Русский](GUIDE.ru.md)
+**English** · [Русский](DATA.ru.md)
+
+[Home](../README.md) · [Installation](INSTALL.md)
 
 VODKA passes the data root as `LARP_DATA_DIR`. A numeric profile ID, independent of the display name and its position on screen, determines the directory. For example, with `D:\Games\Data` as the original root, profile 1 keeps that path and profile 2 uses `D:\Games\Data\VodkaPlayer2`. Renaming profile 2 never changes its path.
 
