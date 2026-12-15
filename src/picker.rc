@@ -1,0 +1,5 @@
+1 24 "app.manifest"
+#define VP_FILE "VodkaPlayers.exe"
+#define VP_DESC "VODKA Players"
+#define VP_KIND 1
+#include "version.rc"

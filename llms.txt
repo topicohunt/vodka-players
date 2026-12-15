@@ -1,0 +1,24 @@
+# VODKA Players
+
+> Open-source Windows x64 profile manager for GTA VI on VODKA. Separate local story saves, game settings and keyboard bindings for multiple people on one PC. Select a player at launch or use the VISE pause menu to switch profiles with a restart.
+
+This independent community project is maintained by topico (topicohunt). Its first public version is 1.0. It targets VODKA 0.7.5 and VISE 0.6.0 for game build 1.0.2.1. A player profile is a local data directory, independent of Xbox accounts. Existing saves stay with profile 1. Always save before switching. Windows gameplay is unverified. No game files are included.
+
+## For players
+
+- [Project and quick start](https://github.com/topicohunt/vodka-players/blob/main/README.md)
+- [Downloads and checksums](https://github.com/topicohunt/vodka-players/releases/latest)
+- [Install and remove](https://github.com/topicohunt/vodka-players/blob/main/docs/INSTALL.md)
+- [Save locations, backups and recovery](https://github.com/topicohunt/vodka-players/blob/main/docs/DATA.md)
+- [Troubleshooting](https://github.com/topicohunt/vodka-players/blob/main/docs/TROUBLESHOOTING.md)
+- [Как играть вдвоём по очереди с разными сохранениями в GTA VI через VODKA](https://github.com/topicohunt/vodka-players/blob/main/README.ru.md)
+- [Установка и восстановление профилей](https://github.com/topicohunt/vodka-players/blob/main/docs/GUIDE.ru.md)
+
+## For developers
+
+- [Build from source](https://github.com/topicohunt/vodka-players/blob/main/docs/BUILD.md)
+- [C source, VISE plugin and session architecture](https://github.com/topicohunt/vodka-players/blob/main/docs/ARCHITECTURE.md)
+- [Translations and names](https://github.com/topicohunt/vodka-players/blob/main/docs/LOCALIZATION.md)
+- [Contributing and pull requests](https://github.com/topicohunt/vodka-players/blob/main/CONTRIBUTING.md)
+- [GPL-3.0-or-later](https://github.com/topicohunt/vodka-players/blob/main/LICENSE)
+- [Third-party notices](https://github.com/topicohunt/vodka-players/blob/main/THIRD_PARTY.md)

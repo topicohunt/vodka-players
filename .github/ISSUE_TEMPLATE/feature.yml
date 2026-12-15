@@ -1,0 +1,18 @@
+name: Feature or question / Идея или вопрос
+description: Ask for help, propose an improvement or suggest a translation.
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do? / Что вы хотите сделать?
+      description: Describe your situation and the outcome you need. Do not include private data.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested behavior or wording / Вариант решения или перевода
+  - type: textarea
+    id: considerations
+    attributes:
+      label: Compatibility, saved games or input devices / Совместимость и управление

@@ -1,0 +1,45 @@
+name: Bug report / Ошибка
+description: Report a reproducible installation, profile or menu problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "English or Russian is welcome. Keep saves, credentials, personal paths and device IDs private. Не прикладывайте сохранения и личные данные."
+  - type: input
+    id: versions
+    attributes:
+      label: Windows, VODKA, VODKA Players, VISE and game build / Версии
+      placeholder: "Windows 11 x64, VODKA 0.7.5, Players 1.0, VISE 0.6.0, game 1.0.2.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area / Раздел
+      options:
+        - Installation / Установка
+        - Profile picker / Выбор профиля
+        - Saves and bindings / Сохранения и управление
+        - Pause menu or restart / Меню паузы и перезапуск
+        - Translation / Перевод
+        - Other / Другое
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps / Шаги для повторения
+      description: Include the launcher language, controls and display resolution where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior / Ожидание и результат
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Optional redacted log lines / Обезличенные строки журнала
+      render: text

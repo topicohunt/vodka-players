@@ -1,0 +1,28 @@
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0
+FILEOS 0x40004L
+FILETYPE VP_KIND
+FILESUBTYPE 0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "topico"
+            VALUE "FileDescription", VP_DESC
+            VALUE "FileVersion", "1.0.0.0"
+            VALUE "InternalName", VP_FILE
+            VALUE "OriginalFilename", VP_FILE
+            VALUE "ProductName", "VODKA Players"
+            VALUE "ProductVersion", "1.0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 topico and contributors"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

@@ -1,0 +1,4 @@
+#define VP_FILE "VodkaPlayers.asi"
+#define VP_DESC "VODKA Players pause menu"
+#define VP_KIND 2
+#include "version.rc"

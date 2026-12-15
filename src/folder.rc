@@ -1,0 +1,12 @@
+21 DIALOGEX 0,0,350,120
+STYLE 0x80C808C0
+CAPTION "VODKA  /  Players 1.0"
+FONT 10, "Segoe UI", 400, 0, 1
+BEGIN
+    LTEXT "Папка VODKA", 101, 12, 10, 326, 16
+    EDITTEXT 102, 12, 32, 255, 17, 0x0080
+    PUSHBUTTON "Обзор…", 103, 273, 31, 65, 19
+    LTEXT "Укажите папку с vodka.exe или её подпапку mods.", 104, 12, 57, 326, 25
+    DEFPUSHBUTTON "Далее", 1, 202, 90, 65, 20
+    PUSHBUTTON "Отмена", 2, 273, 90, 65, 20
+END
