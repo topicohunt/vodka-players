@@ -205,7 +205,7 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1 *host,vise_plugin_info_v1 *info){
     if(!vise_host_compatible(host))return VISE_ERR_ABI_MISMATCH;
     if(!info||!host->register_pause_entry||!host->register_hud||!host->set_pause_page_active||
        !host->return_to_pause_entry||!host->register_tick)return VISE_ERR_NOT_SUPPORTED;
-    *info=(vise_plugin_info_v1){sizeof(*info),VISE_ABI_MAJOR,VISE_ABI_MINOR,view("VodkaPlayers"),view("1.0.0"),view("topico")};
+    *info=(vise_plugin_info_v1){sizeof(*info),VISE_ABI_MAJOR,VISE_ABI_MINOR,view("VodkaPlayers"),view("1.1.0-rc.1"),view("topico")};
     wchar_t value[32]={0};
     DWORD n=GetEnvironmentVariableW(VP_ENV,value,32);
     if(!n||n>=32)return VISE_OK;

@@ -26,6 +26,8 @@ mock=r'''
 typedef unsigned DWORD;
 typedef struct {const wchar_t *path;int vise;} Item;
 #include "files.h"
+#define _wcsicmp wcscasecmp
+#include "runtime.h"
 #include "messages.h"
 #define load_language(path) ((void)0)
 static int luau,blocked,closed,cancel,selected,installed,checked,prompts,changed,plugin,copy,lock,external;
@@ -49,10 +51,12 @@ static int tell(const wchar_t*s,int type){
     return 0;
 }
 static int getroot(void){assert(checked&&(!blocked||closed));selected++;return 1;}
-static int read_config(void){return !no_cfg;}
-static int present(const wchar_t *p){return external;}
+static int native,partial;
+static Runtime runtime_at(const wchar_t *base){return mode?VP_CONTINUED:VP_ORIGINAL;}
+static int read_config(void){return native?-1:!no_cfg;}
+static int present(const wchar_t *p){return external||(partial&&!wcscmp(p,L"xinput1_4.dll"));}
 static void extra_dirs(int x){}
-static int regular(const wchar_t *p){return wcsstr(p,L"vodka-launcher.exe")?!missing:!wcsstr(p,L"launcher-config.json")&&!wcsstr(p,L"vodka-portable.txt");}
+static int regular(const wchar_t *p){return wcsstr(p,L"-launcher.exe")?!missing:!wcsstr(p,L"launcher-config.json")&&!wcsstr(p,L"vodka-portable.txt");}
 static int directory(const wchar_t *p){return 1;}
 static int GetLastError(void){return ERROR_FILE_NOT_FOUND;}
 static DWORD GetFileAttributesW(const wchar_t *p){return (wcsstr(p,L".luau")?luau:plugin)?0:INVALID_FILE_ATTRIBUTES;}
@@ -72,13 +76,14 @@ static int read_reg(const wchar_t *a,const wchar_t *b,wchar_t *c){return 0;}
 static int CloseHandle(int h){return 1;}
 static int CreateProcessW(wchar_t *file,wchar_t *cmd,void *a,void*b,int inherit,int flags,void*c,wchar_t *base,STARTUPINFOW*si,PROCESS_INFORMATION*pi){
     assert(asked==1&&installed==1&&yes&&!inherit&&!wcscmp(base,dir));
-    assert(!wcscmp(file,L"D:\\Путь Test\\vodka-launcher.exe"));
-    assert(!wcscmp(cmd,L"\"D:\\Путь Test\\vodka-launcher.exe\""));
+    assert(!wcscmp(file,mode?L"D:\\Путь Test\\vodka-continued-launcher.exe":L"D:\\Путь Test\\vodka-launcher.exe"));
+    wchar_t quoted[MAX_PATH+3];swprintf(quoted,N(quoted),L"\"%ls\"",file);
+    assert(!wcscmp(cmd,quoted));
     launched++;return !launch_error;
 }
 ''' +section('static int start_launcher(','int WINAPI WinMain')+r'''
 static void reset(void){
-    asked=yes=launched=no_cfg=missing=launch_error=warned=mode=0;exe[0]=luau=0;blocked=closed=cancel=selected=installed=checked=prompts=changed=plugin=copy=lock=external=done=0;
+    native=partial=0;asked=yes=launched=no_cfg=missing=launch_error=warned=mode=0;exe[0]=luau=0;blocked=closed=cancel=selected=installed=checked=prompts=changed=plugin=copy=lock=external=done=0;
     wcscpy(dir,L"D:\\Путь Test");wcscpy(backup,L"D:\\backup");
 }
 int main(void){
@@ -96,6 +101,13 @@ int main(void){
     reset();no_cfg=yes=1;assert(!setup()&&asked==1&&launched==1&&!warned);
     reset();missing=yes=1;assert(!setup()&&asked==1&&!launched&&warned);
     reset();launch_error=yes=1;assert(!setup()&&launched==1&&warned);
+    reset();mode=yes=1;assert(!setup()&&launched==1&&!keep_vise);
+    reset();mode=yes=missing=1;assert(!setup()&&!launched&&warned);
+    reset();mode=native=1;assert(setup()==1&&warned&&!installed&&!launched);
+    reset();mode=no_cfg=1;assert(setup()==1&&!installed&&warned);
+    reset();mode=partial=1;assert(setup()==1&&!installed&&warned);
+    reset();mode=external=1;assert(!setup()&&installed&&keep_vise);
+    puts("PASS: Continued launcher only, refuses Native, incomplete loader and unknown configuration");
     puts("PASS: post-install Yes/No, launcher only without --play, config fallback, quoted Unicode path, missing launcher, failed launch");
     puts("PASS: process precheck / retry / cancel, concurrent launch, legacy DLL + old Luau retirement and rollback, locked file, foreign loader");
 }

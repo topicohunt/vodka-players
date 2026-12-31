@@ -1,4 +1,4 @@
-/* VodkaPlayers 1.0 — optional Windows front end for the unmodified VODKA runtime.
+/* VodkaPlayers — optional Windows front end for the unmodified VODKA runtime.
    No injection, no global settings, read-only check of story save metadata. */
 #define UNICODE
 #define _UNICODE
@@ -14,6 +14,7 @@
 #include "configedit.h"
 #include "language.h"
 #include "logic.h"
+#include "runtime.h"
 
 #define PATH_CAP 32768
 static wchar_t exe[PATH_CAP], work[PATH_CAP], data[PATH_CAP], selected[PATH_CAP], cmd[PATH_CAP], path[PATH_CAP];
@@ -173,7 +174,7 @@ static int launch(int p){
         if(p){fprintf(stderr,"VodkaPlayers: player %d, starting game\n",p);fflush(stderr);}
         if(!start_core(&pi,job)){
             DWORD err=GetLastError();
-            fprintf(stderr,"VodkaPlayers: could not start vodka.exe (%lu)\n",err);
+            fprintf(stderr,"VodkaPlayers: could not start the selected core (%lu)\n",err);
             if(p)warn(TX(seeLog));
             break;
         }
@@ -212,10 +213,12 @@ int WINAPI WinMain(HINSTANCE h,HINSTANCE prev,LPSTR args,int show){
     DWORD n=GetModuleFileNameW(NULL,work,PATH_CAP);
     if(!n||n>=PATH_CAP)return 1;
     wchar_t *leaf=wcsrchr(work,L'\\');
-    if(!leaf||!lstrcmpiW(leaf+1,L"vodka.exe"))return 1;
+    if(!leaf||core_leaf(leaf+1))return 1;
     *leaf=0;load_language(work);*leaf=L'\\';leaf[1]=0;
     if(preview){defaults();ask();return 0;}
-    if(!join(exe,work,L"vodka.exe")||GetFileAttributesW(exe)==INVALID_FILE_ATTRIBUTES){
+    Runtime rt=runtime_for(join(exe,work,VP_CORE)&&ordinary(exe,FALSE),
+                           join(path,work,VP_FORK_CORE)&&ordinary(path,FALSE));
+    if(!rt||!join(exe,work,core_name(rt))){
         if(play)warn(TX(core));
         return 1;
     }

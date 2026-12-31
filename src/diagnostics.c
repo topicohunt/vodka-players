@@ -21,7 +21,7 @@ int vp_log_path(wchar_t *out,DWORD capacity){
     return a==INVALID_FILE_ATTRIBUTES||!(a&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT));
 }
 void vp_note(const char *s){
-    fprintf(stderr,"VodkaPlayers 1.0: %s\n",s);fflush(stderr);
+    fprintf(stderr,"VodkaPlayers 1.1-rc.1: %s\n",s);fflush(stderr);
     if(!*logname||lines>=240)return;
     HANDLE h=CreateFileW(logname,FILE_APPEND_DATA,FILE_SHARE_READ,NULL,OPEN_ALWAYS,FILE_FLAG_OPEN_REPARSE_POINT,NULL);
     if(h==INVALID_HANDLE_VALUE)return;
@@ -35,5 +35,5 @@ void vp_begin_log(void){
     if(!vp_log_path(logname,MAX_PATH))return;
     wchar_t old[MAX_PATH];wcscpy(old,logname);wcscat(old,L".prev");
     MoveFileExW(logname,old,MOVEFILE_REPLACE_EXISTING);
-    vp_note("VodkaPlayers 1.0 / start");
+    vp_note("VodkaPlayers 1.1-rc.1 / start");
 }

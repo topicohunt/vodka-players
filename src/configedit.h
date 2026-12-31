@@ -50,6 +50,14 @@ static const char *member(const char *p,const char *name){
     return found;
 }
 #ifndef VP_READ_ONLY
+/* Continued 1.1.5 serializes the Legacy renderer as "normal". Native
+   invokes its own helper and would bypass the configured picker. */
+static inline int legacy_renderer(const char *src){
+    const char *root=spaces(src+(!strncmp(src,"\xef\xbb\xbf",3)?3:0));
+    const char *launch=member(root,"\"launch\"");
+    const char *renderer=launch?member(launch,"\"renderer\""):NULL;
+    return renderer&&!strncmp(renderer,"\"normal\"",8);
+}
 static int patch_config(const char *src,const char *exe8,char *dest,size_t cap){
     const char *p=spaces(src+(!strncmp(src,"\xef\xbb\xbf",3)?3:0));
     const char *end=value_end(p,0);if(!end||*spaces(end))return 0;

@@ -3,8 +3,12 @@ import ctypes as C,json,subprocess,tempfile,hashlib,re
 from pathlib import Path
 import pefile
 here=Path(__file__).resolve().parent
-pe=pefile.PE(str(here.parent/'VodkaPlayers-Setup-1.0.exe'))
+pe=pefile.PE(str(here.parent/'VodkaPlayers-Setup-1.1-rc.1.exe'))
 assert pe.FILE_HEADER.Machine==0x8664
+import xml.etree.ElementTree as ET
+assert ET.parse(here/'app.manifest').getroot().get('manifestVersion')=='1.0'
+for name in ['vodka.exe','vodka-continued.exe','vodka-continued-launcher.exe','vodka-native.exe']:
+    assert name.encode('utf-16le') in pe.__data__[:],name
 assert "Запустить VODKA сейчас?".encode("utf-16le") in pe.__data__[:]
 assert "--play".encode("utf-16le") not in pe.__data__[:]
 assert "Обзор…".encode("utf-16le") in pe.__data__[:] and "Папка VODKA".encode("utf-16le") in pe.__data__[:]
@@ -17,12 +21,13 @@ files=re.findall(r'(\d+) RCDATA "(.*)"',(here/'setup.rc').read_text())
 assert len(files)==len(data)>=8
 for i,f in files:
     assert data[int(i)]==(here/f).read_bytes(),f
+assert 'vodka-continued.exe'.encode('utf-16le') in data[101]
 assert data[101]==(here.parent/'VodkaPlayers.exe').read_bytes()
 assert data[102]==(here.parent/'VodkaPlayers.asi').read_bytes()
 assert all(x.encode('utf-16le') in data[101] for x in ('Джейсон','Люсия','Jason','Lucia'))
 assert b'luau' not in (here/'payload/vise.ini').read_bytes().lower()
 assert "Журнал запуска".encode("utf-16le") in data[101]
-assert b"VodkaPlayers 1.0" in data[101] and b"1.0.0" in data[102]
+assert b"VodkaPlayers 1.1-rc.1" in data[101] and b"1.1.0-rc.1" in data[102]
 assert 'от topico'.encode('utf-16le') in data[101]
 assert b'topico' in data[102]
 assert all(('topico'+'hunt').encode(encoding) not in pe.__data__[:] for encoding in ('utf-8','utf-16le'))
@@ -65,6 +70,6 @@ with tempfile.TemporaryDirectory() as d:
     print("PASS: optional VODKA mods folder with Cyrillic characters")
 for payload in [pe,pefile.PE(data=data[101]),mod]:
     info=payload.VS_FIXEDFILEINFO[0]
-    assert info.FileVersionMS==0x10000 and info.FileVersionLS==0
-    assert payload.FileInfo[0][0].StringTable[0].entries[b'ProductVersion']==b'1.0'
+    assert info.FileVersionMS==0x10001 and info.FileVersionLS==1
+    assert payload.FileInfo[0][0].StringTable[0].entries[b'ProductVersion']==b'1.1-rc.1'
 print('PASS: Windows file properties for the installer, manager and plugin')

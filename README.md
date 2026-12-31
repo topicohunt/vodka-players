@@ -1,5 +1,7 @@
 # VODKA Players
 
+**1.1-rc.1 test build for Vodka Continued 1.1.5 (Legacy only).** The Windows installer built from this branch is experimental. The public 1.0 download below still targets original VODKA. Read the [Continued test guide](docs/CONTINUED.md) before installing.
+
 **English** · [Русский](README.ru.md)
 
 **[Download for Windows x64](https://github.com/topicohunt/vodka-players/releases/latest) · [Report a problem](https://github.com/topicohunt/vodka-players/issues/new/choose) · [Contribute](CONTRIBUTING.md)**

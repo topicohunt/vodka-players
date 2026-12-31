@@ -1,4 +1,4 @@
-#define VP_FILE "VodkaPlayers-Setup-1.0.exe"
+#define VP_FILE "VodkaPlayers-Setup-1.1-rc.1.exe"
 #define VP_DESC "VODKA Players installer"
 #define VP_KIND 1
 #include "version.rc"

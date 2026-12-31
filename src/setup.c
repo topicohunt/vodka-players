@@ -1,4 +1,4 @@
-/* VodkaPlayers offline installer for the VODKA 0.7.5 Windows launcher. */
+/* VodkaPlayers offline installer for the original and Continued Windows launchers. */
 #define UNICODE
 #define _UNICODE
 #define WIN32_LEAN_AND_MEAN
@@ -9,13 +9,16 @@
 #include <wchar.h>
 #include "configedit.h"
 #include "language.h"
+#include "runtime.h"
 #define N(a) (sizeof(a)/sizeof((a)[0]))
 typedef struct {const wchar_t *path;int vise;} Item;
 #include "files.h"
 typedef struct {wchar_t file[MAX_PATH],backup[MAX_PATH];int saved;} Entry;
+static Runtime runtime;
+static int keep_vise;
 static Entry journal[64];static unsigned done;
 static wchar_t dir[MAX_PATH],config[MAX_PATH],backup[MAX_PATH],exe[MAX_PATH],message[2048],file[MAX_PATH];
-static const wchar_t *title=L"VODKA  /  Players 1.0";
+static const wchar_t *title=L"VODKA  /  Players 1.1-rc.1";
 static char original[1024*1024],edited[sizeof(original)+4096];
 static int tell(const wchar_t *s,UINT flags){return MessageBoxW(NULL,s,title,flags|MB_SETFOREGROUND);}
 static int path(wchar_t *out,const wchar_t *base,const wchar_t *leaf){
@@ -34,7 +37,9 @@ static int busy(void){
     PROCESSENTRY32W e={0};e.dwSize=sizeof(e);int running=0;
     if(!Process32FirstW(h,&e)){CloseHandle(h);return 1;}
     do{
-        if(!_wcsicmp(e.szExeFile,L"game_scarlett_master.exe")||!_wcsicmp(e.szExeFile,L"vodka.exe")||!_wcsicmp(e.szExeFile,L"vodka-launcher.exe")||!_wcsicmp(e.szExeFile,L"VodkaPlayers.exe")){running=1;break;}
+        if(!_wcsicmp(e.szExeFile,L"game_scarlett_master.exe")||core_leaf(e.szExeFile)||
+           !_wcsicmp(e.szExeFile,VP_LAUNCHER)||!_wcsicmp(e.szExeFile,VP_FORK_LAUNCHER)||
+           !_wcsicmp(e.szExeFile,L"vodka-native.exe")||!_wcsicmp(e.szExeFile,L"VodkaPlayers.exe")){running=1;break;}
     }while(Process32NextW(h,&e));
     CloseHandle(h);return running;
 }
@@ -115,6 +120,17 @@ static int getroot(void){
     int source=detect_root(dir);load_language(dir);
     return (int)DialogBoxParamW(GetModuleHandleW(NULL),MAKEINTRESOURCEW(21),NULL,folder_proc,source);
 }
+/* Both launchers use app.skuza.vodka. A shared JSON may belong to another
+   installation. Only patch a path that points to the exact selected folder. */
+static int matching_core(const char *json){
+    char old[MAX_PATH*4];wchar_t wide[MAX_PATH],absolute[MAX_PATH],wanted[MAX_PATH];
+    if(!read_path_field(json,"\"larpExe\"",old,sizeof(old))||
+       !MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,old,-1,wide,MAX_PATH)||
+       wide[1]!=':'||(wide[2]!='\\'&&wide[2]!='/'))return 0;
+    DWORD length=GetFullPathNameW(wide,MAX_PATH,absolute,NULL);
+    return length&&length<MAX_PATH&&path(wanted,dir,core_name(runtime))&&
+        (!_wcsicmp(wanted,absolute)||!_wcsicmp(exe,absolute));
+}
 static int read_config(void){
     wchar_t app[MAX_PATH];char u8[MAX_PATH*4];
     if(present(L"launcher-config.json")||present(L"vodka-portable.txt")){
@@ -125,7 +141,9 @@ static int read_config(void){
         !path(config,app,L"app.skuza.vodka\\launcher-config.json"))return 0;
     if(!regular(config)||wcslen(config)>230||
        !WideCharToMultiByte(CP_UTF8,WC_ERR_INVALID_CHARS,exe,-1,u8,sizeof(u8),NULL,NULL))return 0;
-    return load_json(config)&&patch_config(original,u8,edited,sizeof(edited));
+    if(!load_json(config)||!patch_config(original,u8,edited,sizeof(edited))||!matching_core(original))return 0;
+    if(runtime==VP_CONTINUED&&!legacy_renderer(original))return -1;
+    return 1;
 }
 static int prepare_dirs(const wchar_t *rel){
     wchar_t copy[MAX_PATH],part[MAX_PATH];wcscpy(copy,rel);
@@ -214,10 +232,10 @@ static int install(int auto_cfg){
     wchar_t bn[64];SYSTEMTIME st;GetLocalTime(&st);
     swprintf(bn,N(bn),L"VP-backup-%04d%02d%02d-%02d%02d%02d-%lu",st.wYear,st.wMonth,st.wDay,st.wHour,st.wMinute,st.wSecond,GetCurrentProcessId());
     if(!path(backup,dir,bn)||!CreateDirectoryW(backup,NULL))return 0;
-    if(!retire_old())return 0;
+    if(runtime!=VP_CONTINUED&&!retire_old())return 0;
     for(unsigned i=0;i<N(items);i++){
         const Item *it=&items[i];
-        if(same_resource(i))continue;
+        if((keep_vise&&it->vise)||same_resource(i))continue;
         HRSRC res=FindResourceW(NULL,MAKEINTRESOURCEW(101+i),RT_RCDATA);
         if(!res)return 0;
         HGLOBAL data=LoadResource(NULL,res);const void *bytes=data?LockResource(data):NULL;
@@ -255,7 +273,7 @@ static int same_resource(unsigned idx){
 }
 static int start_launcher(void){
     wchar_t base[MAX_PATH],launch[MAX_PATH],command[2*MAX_PATH],check[MAX_PATH],local[MAX_PATH];
-    for(int i=0;i<4;i++){
+    for(int i=0;i<(runtime==VP_CONTINUED?1:4);i++){
         if(!i)wcscpy(base,dir);
         else if(present(L"launcher-config.json")||present(L"vodka-portable.txt"))return 0;
         else if(i==1){
@@ -264,7 +282,7 @@ static int start_launcher(void){
             if(!read_reg(L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\VODKA",L"InstallLocation",base))continue;
         }else if(!local_folder(local)||!path(base,local,L"VODKA"))continue;
         if(!base[0]||base[1]!=':'||base[2]!='\\'||!directory(base)||
-           !path(launch,base,L"vodka-launcher.exe")||!regular(launch))continue;
+           !path(launch,base,launcher_name(runtime))||!regular(launch))continue;
         if(i&&((path(check,base,L"vodka-portable.txt")&&regular(check))||
                (path(check,base,L"launcher-config.json")&&regular(check))))continue;
         if(swprintf(command,N(command),L"\"%ls\"",launch)<0)return 0;
@@ -286,15 +304,25 @@ static int setup(void){
     if(ok<0){tell(TX(core),MB_ICONWARNING);return 1;}
     for(;;){
         load_language(dir);
+        runtime=runtime_at(dir);
+        if(!runtime){tell(TX(core),MB_ICONWARNING);return 1;}
         int autoconfig=read_config();
-        other[0]=inherited[0]=0;extra_dirs(autoconfig);
+        if(autoconfig<0){tell(TX(legacyOnly),MB_ICONWARNING);return 1;}
+        if(runtime==VP_CONTINUED&&!autoconfig){tell(TX(checkCore),MB_ICONWARNING);return 1;}
+        int loader=present(L"xinput1_4.dll"),core=present(L"vise_core.dll");
+        if(loader!=core){tell(TX(checkVise),MB_ICONWARNING);return 1;}
+        keep_vise=loader&&core;
+        other[0]=inherited[0]=0;if(runtime==VP_ORIGINAL)extra_dirs(autoconfig);
         swprintf(message,N(message),L"%ls\n%ls\n\n%ls\n\n%ls\n%ls%ls%ls%ls",
-            TX(install),dir,TX(over),autoconfig?config:TX(manual),
+            keep_vise?TX(keepVise):TX(install),dir,keep_vise?TX(keepNote):TX(over),autoconfig?config:TX(manual),
             *other?L"\n":L"",other,*inherited?L"\n":L"",inherited);
         if(tell(message,MB_YESNO|MB_ICONQUESTION)!=IDYES)return 0;
         if(busy()){
             if(!wait_closed())return 0;
             continue;
+        }
+        if(runtime_at(dir)!=runtime||loader!=present(L"xinput1_4.dll")||core!=present(L"vise_core.dll")){
+            tell(TX(checkCore),MB_ICONWARNING);return 1;
         }
         if(!install(autoconfig)){
             int restored=revert();
