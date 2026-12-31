@@ -4,9 +4,11 @@
 
 **[Download for Windows x64](https://github.com/topicohunt/vodka-players/releases/latest) · [Report a problem](https://github.com/topicohunt/vodka-players/issues/new/choose) · [Contribute](CONTRIBUTING.md)**
 
-**VODKA Players** by **topico** lets several people play GTA VI on one Windows PC with separate local story saves, game settings and key bindings. Choose a player before launch or switch profiles from the pause menu. The manager works with [VODKA by skuza](https://github.com/skuza-oss/vodka) and [VISE](https://github.com/letilav0/VISE).
+**VODKA Players** by **topico** lets several people play GTA VI on one Windows PC with separate local story saves, game settings and key bindings. Choose a player before launch or switch profiles from the pause menu. The manager works with VODKA by skuza and [VISE](https://github.com/letilav0/VISE).
 
 **Your existing progress stays with the first profile.** A second profile starts with its own save directory. Renaming a player never moves a save.
+
+**Tested in game on Windows.** The maintainer confirmed separate story saves and switching profiles via **Esc → Switch profile** in VODKA Players 1.0 with VODKA 0.7.5 and game build `1.0.2.1`. Switching restarts the game. Save first.
 
 ![VODKA Players 1.0 in the Obsidian theme with Jason and Lucia, rename pencils and an Add player button](docs/images/picker-en.png)
 
@@ -21,10 +23,10 @@
 ## Requirements
 
 - Windows 10 or 11 x64, a working VODKA installation and your own game files. Launch the game normally at least once before installing.
-- Version 1.0 targets the [VODKA 0.7.5 launcher](https://github.com/skuza-oss/vodka/tree/v0.7.5) and the [VISE 0.6.0](https://github.com/letilav0/VISE/releases/tag/v0.6.0) compatibility profile for game build `1.0.2.1`. Other combinations are unverified.
+- Version 1.0 targets the VODKA 0.7.5 launcher and the [VISE 0.6.0](https://github.com/letilav0/VISE/releases/tag/v0.6.0) compatibility profile for game build `1.0.2.1`. Other combinations are unverified.
 - Write access to the selected installation and data directories. The Windows installer is unsigned.
 
-The automated tests use simulated Windows and VISE APIs. In-game behavior on a Windows machine still needs verification. **Back up your data directory and any external bindings file before first use.**
+The 1.0 installer looks for `vodka.exe`. It does not target Vodka Continued or Tequila. **Back up your data directory and any external bindings file before first use.**
 
 ## Quick start
 

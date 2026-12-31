@@ -2,7 +2,7 @@
 
 > Open-source Windows x64 profile manager for GTA VI on VODKA. Separate local story saves, game settings and keyboard bindings for multiple people on one PC. Select a player at launch or use the VISE pause menu to switch profiles with a restart.
 
-This independent community project is maintained by topico (topicohunt). Its first public version is 1.0. It targets VODKA 0.7.5 and VISE 0.6.0 for game build 1.0.2.1. A player profile is a local data directory, independent of Xbox accounts. Existing saves stay with profile 1. Always save before switching. Windows gameplay is unverified. No game files are included.
+This independent community project is maintained by topico (topicohunt). Its first public version is 1.0. It targets VODKA 0.7.5 and VISE 0.6.0 for game build 1.0.2.1. A player profile is a local data directory, independent of Xbox accounts. Existing saves stay with profile 1. Always save before switching. The maintainer confirmed separate story saves and Esc profile switching in game on Windows with Players 1.0, VODKA 0.7.5 and game 1.0.2.1. The 1.0 installer requires vodka.exe and does not target Vodka Continued or Tequila. No game files are included.
 
 English is the default documentation language. Each guide links to its Russian counterpart.
 

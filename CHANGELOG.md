@@ -15,6 +15,8 @@ VODKA Players brings separate local GTA VI playthroughs to a shared Windows PC r
 
 **Before installation**, back up the data directory and external bindings. Existing progress stays with the first player. Save in-game before switching. The installer is unsigned.
 
-Target configuration is VODKA 0.7.5 on Windows x64 with the VISE profile for game build 1.0.2.1. The automated test suite runs on Linux using simulated Windows and VISE APIs. Live Windows gameplay has not been verified. Title-screen recognition and pause controls can vary by build, resolution and input mapping.
+**Tested in game on Windows.** The maintainer confirmed separate story saves and switching profiles via **Esc → Switch profile** in VODKA Players 1.0 with VODKA 0.7.5 and game build `1.0.2.1`. Switching restarts the game. Save first.
+
+The Linux test suite uses simulated Windows and VISE APIs. Title-screen recognition and pause controls can vary by build, resolution and input mapping.
 
 [Installation](docs/INSTALL.md) · [Source and build](docs/BUILD.md)
