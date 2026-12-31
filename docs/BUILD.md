@@ -1,4 +1,4 @@
-# Build and test VODKA Players 1.0
+# Build and test VODKA Players 1.1-rc.1
 
 **English** · [Русский](BUILD.ru.md)
 
@@ -26,7 +26,7 @@ The build downloads the Windows x64 runner bundle from [VISE 0.6.0](https://gith
 SHA-256  b4ca6e45c62f8eab523cbfc78bdc386831e7e908ee271f745964c14f002515ae
 ```
 
-`src/gen.py` produces the localization tables. `src/build.sh` builds the manager and plugin. `src/bundle.py` verifies its input and creates the payload, file list and resource manifest. `src/setup.sh` embeds the payload into the installer. The three resulting binaries in the root are `VodkaPlayers.exe`, `VodkaPlayers.asi` and `VodkaPlayers-Setup-1.0.exe`.
+`src/gen.py` produces the localization tables. `src/build.sh` builds the manager and plugin. `src/bundle.py` verifies its input and creates the payload, file list and resource manifest. `src/setup.sh` embeds the payload into the installer. The three resulting binaries in the root are `VodkaPlayers.exe`, `VodkaPlayers.asi` and `VodkaPlayers-Setup-1.1-rc.1.exe`.
 
 ## Automated checks
 

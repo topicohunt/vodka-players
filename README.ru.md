@@ -1,5 +1,7 @@
 # VODKA Players
 
+**Тестовая версия 1.1-rc.1 для Vodka Continued 1.1.5, только Legacy.** Эта ветка содержит экспериментальный установщик. По ссылке ниже доступна версия 1.0 для оригинальной VODKA. Перед установкой прочтите [инструкцию для Continued](docs/CONTINUED.md#проверка-на-windows).
+
 [English](README.md) · **Русский**
 
 **[Скачать для Windows x64](https://github.com/topicohunt/vodka-players/releases/latest) · [Сообщить об ошибке](https://github.com/topicohunt/vodka-players/issues/new/choose) · [Предложить изменение](docs/CONTRIBUTING.ru.md)**

@@ -1,6 +1,6 @@
 1 VERSIONINFO
-FILEVERSION 1,0,0,0
-PRODUCTVERSION 1,0,0,0
+FILEVERSION 1,1,0,1
+PRODUCTVERSION 1,1,0,1
 FILEFLAGSMASK 0x3fL
 FILEFLAGS 0
 FILEOS 0x40004L
@@ -13,11 +13,11 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "topico"
             VALUE "FileDescription", VP_DESC
-            VALUE "FileVersion", "1.0.0.0"
+            VALUE "FileVersion", "1.1.0.1"
             VALUE "InternalName", VP_FILE
             VALUE "OriginalFilename", VP_FILE
             VALUE "ProductName", "VODKA Players"
-            VALUE "ProductVersion", "1.0"
+            VALUE "ProductVersion", "1.1-rc.1"
             VALUE "LegalCopyright", "Copyright (C) 2026 topico and contributors"
         END
     END

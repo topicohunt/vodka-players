@@ -14,7 +14,7 @@ names.update({'ru':('Джейсон','Люсия'),'es':('Jason','Lucía'),'pt-B
 assert list(zip(strings['firstName'],strings['secondName']))==[names[t] for t in tags]
 a=Path('../VodkaPlayers.exe').read_bytes()
 b=Path('../VodkaPlayers.asi').read_bytes()
-c=Path('../VodkaPlayers-Setup-1.0.exe').read_bytes()
+c=Path('../VodkaPlayers-Setup-1.1-rc.1.exe').read_bytes()
 for i,tag in enumerate(tags):
     for k in ['firstName','secondName','who','change','by','archive','options','play','addPlayer','log']:
         assert strings[k][i].encode('utf-16le') in a,(k,tag)

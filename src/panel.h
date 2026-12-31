@@ -129,7 +129,7 @@ static void panel(void){
     arrow(178,357,c[MUTED]);
     rect(13,399,194,48,9,c[SURFACE],0);
     swatch(34,423,c);
-    txt(L"v1.0",92,423,97,15,1,c[MUTED],0);
+    txt(L"v1.1-rc.1",92,423,97,15,1,c[MUTED],0);
 
     if(over==CLOSE_X)rect(906,0,46,36,0,c[SURFACE],0);
     if(over==MIN_X)rect(861,0,45,36,0,c[SURFACE],0);

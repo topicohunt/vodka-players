@@ -1,14 +1,19 @@
+#include "runtime.h"
+static Runtime runtime_at(const wchar_t *base){
+    wchar_t a[MAX_PATH],b[MAX_PATH];
+    return runtime_for(path(a,base,VP_CORE)&&regular(a),path(b,base,VP_FORK_CORE)&&regular(b));
+}
 /* Validate the actual core before suggesting a path, including stale registry entries. */
 static int root_candidate(const wchar_t *s,wchar_t *out){
     if(!s||!s[0]||s[1]!=':'||(s[2]!='\\'&&s[2]!='/')||wcschr(s+2,':'))return 0;
-    wchar_t full[MAX_PATH],core[MAX_PATH];
+    wchar_t full[MAX_PATH];
     DWORD n=GetFullPathNameW(s,MAX_PATH,full,NULL);
     if(!n||n>=MAX_PATH)return 0;
     while(n>3&&full[n-1]=='\\')full[--n]=0;
     wchar_t *part=wcsrchr(full,'\\');
-    if(part&&(!_wcsicmp(part+1,L"vodka.exe")||!_wcsicmp(part+1,L"VodkaPlayers.exe")||
-       (!_wcsicmp(part+1,L"mods")&&!(path(core,full,L"vodka.exe")&&regular(core))))) *part=0;
-    if(wcslen(full)<3||wcslen(full)>182||!directory(full)||!path(core,full,L"vodka.exe")||!regular(core))return 0;
+    if(part&&(core_leaf(part+1)||!_wcsicmp(part+1,L"VodkaPlayers.exe")||
+       (!_wcsicmp(part+1,L"mods")&&!runtime_at(full)))) *part=0;
+    if(wcslen(full)<3||wcslen(full)>182||!directory(full)||!runtime_at(full))return 0;
     wcscpy(out,full);return 1;
 }
 static int detect_root(wchar_t *out){
@@ -22,7 +27,10 @@ static int detect_root(wchar_t *out){
     for(unsigned i=0;i<N(keys);i++){
         if(read_reg(keys[i][0],keys[i][1],buf)&&root_candidate(buf,out))return i==2?3:2;
     }
-    if(local_folder(app)&&path(buf,app,L"VODKA")&&root_candidate(buf,out))return 4;
+    if(local_folder(app)){
+        if(path(buf,app,L"VodkaContinued")&&root_candidate(buf,out)&&runtime_at(out)==VP_CONTINUED)return 4;
+        if(path(buf,app,L"VODKA")&&root_candidate(buf,out))return 4;
+    }
     if(setup_folder(buf)&&root_candidate(buf,out))return 5;
     *out=0;return 0;
 }

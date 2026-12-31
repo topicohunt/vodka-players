@@ -1,4 +1,4 @@
-# Сборка и проверка VODKA Players 1.0
+# Сборка и проверка VODKA Players 1.1-rc.1
 
 [English](BUILD.md) · **Русский**
 
@@ -26,7 +26,7 @@ bash scripts/test.sh
 SHA-256  b4ca6e45c62f8eab523cbfc78bdc386831e7e908ee271f745964c14f002515ae
 ```
 
-Сценарий `src/gen.py` формирует таблицы переводов. Затем `src/build.sh` собирает менеджер и плагин, `src/bundle.py` проверяет комплект VISE и готовит ресурсы, а `src/setup.sh` встраивает их в установщик. В корне появятся `VodkaPlayers.exe`, `VodkaPlayers.asi` и `VodkaPlayers-Setup-1.0.exe`.
+Сценарий `src/gen.py` формирует таблицы переводов. Затем `src/build.sh` собирает менеджер и плагин, `src/bundle.py` проверяет комплект VISE и готовит ресурсы, а `src/setup.sh` встраивает их в установщик. В корне появятся `VodkaPlayers.exe`, `VodkaPlayers.asi` и `VodkaPlayers-Setup-1.1-rc.1.exe`.
 
 ## Что проверяют тесты
 

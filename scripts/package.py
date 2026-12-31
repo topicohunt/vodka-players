@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parents[1]
 os.chdir(root)
 if subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=normal']).strip():
     raise SystemExit('Commit your intended changes and remove stray files before packaging.')
-version = '1.0'
+version = '1.1-rc.1'
 base = f'VodkaPlayers-{version}'
 setup = f'VodkaPlayers-Setup-{version}.exe'
 dist = root / 'dist'
